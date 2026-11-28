@@ -32,7 +32,6 @@ a {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  overflow: clip;
   background-color: var(--paper);
   background-image: url("images/grid-background.png");
   background-repeat: repeat-y;
@@ -64,7 +63,7 @@ a {
   position: absolute;
   z-index: 3;
   top: clamp(90px, 13vw, 150px);
-  right: 3.5%;
+  right: 3.8%;
   width: 68%;
   text-align: right;
 }
@@ -130,7 +129,8 @@ a {
   margin: -76px 0 40px;
   padding: 8px 8%;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--paper);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -159,14 +159,16 @@ a {
 }
 
 .section-title {
+  width: 82vw;
   margin: 0 0 clamp(38px, 5vw, 72px);
-  font-size: clamp(18px, 1.6vw, 24px);
+  font-size: clamp(22px, 1.9vw, 27px);
   font-weight: 400;
   line-height: 1.2;
   text-align: center;
 }
 
 .bio {
+  --bio-content-height: clamp(320px, 36vw, 450px);
   min-height: clamp(650px, 82vw, 1100px);
   padding: 0;
 }
@@ -181,7 +183,7 @@ a {
   justify-content: space-between;
   width: 44%;
   max-width: 540px;
-  height: clamp(320px, 36vw, 450px);
+  height: var(--bio-content-height);
 }
 
 .bio-copy p {
@@ -196,7 +198,7 @@ a {
   display: block;
   width: auto;
   max-width: 35%;
-  height: clamp(320px, 36vw, 450px);
+  height: var(--bio-content-height);
   object-fit: cover;
   object-position: center;
 }
@@ -263,7 +265,7 @@ a {
 }
 
 .music-video-section {
-  padding-top: clamp(230px, 25vw, 340px);
+  padding-top: clamp(330px, 35vw, 440px);
 }
 
 .wide-work {
@@ -312,7 +314,7 @@ a {
 
 .contact-content {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: 41% 50%;
   gap: 9%;
   align-items: center;
 }
@@ -321,7 +323,7 @@ a {
   display: grid;
   gap: 18px;
   justify-items: start;
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(21px, 2vw, 27px);
 }
 
 .social-links a:last-child {
@@ -394,7 +396,7 @@ a {
 
   .brand {
     top: 84px;
-    right: 4%;
+    right: 2.7%;
     width: 78%;
   }
 
@@ -416,11 +418,16 @@ a {
     padding-top: clamp(72px, 10vw, 145px);
   }
 
+  .gallery-section .section-title {
+    width: 88vw;
+  }
+
   .section {
     scroll-margin-top: 100px;
   }
 
   .bio {
+    --bio-content-height: clamp(300px, 46vw, 350px);
     display: grid;
     grid-template-columns: 1fr 0.85fr;
     align-items: center;
@@ -431,16 +438,15 @@ a {
 
   .bio-copy {
     position: relative;
-    display: block;
     top: auto;
     left: auto;
     width: auto;
-    height: auto;
+    height: var(--bio-content-height);
     padding: 0;
   }
 
   .bio-copy p {
-    margin: 0 0 1.35em;
+    margin: 0;
   }
 
   .bio-copy p br {
@@ -451,10 +457,10 @@ a {
     position: relative;
     top: auto;
     right: auto;
-    width: 100%;
+    width: auto;
     max-width: 100%;
-    height: auto;
-    max-height: 340px;
+    height: var(--bio-content-height);
+    max-height: none;
   }
 
   .bio-object {
@@ -487,6 +493,10 @@ a {
     gap: 42px;
   }
 
+  .contact-form {
+    margin-left: 0;
+  }
+
   .social-links {
     grid-template-columns: repeat(2, max-content);
     gap: 12px 24px;
@@ -510,17 +520,24 @@ a {
   }
 
   .bio {
+    --bio-content-height: clamp(300px, 80vw, 420px);
     grid-template-columns: 1fr;
     padding-top: 100px;
   }
 
   .bio-copy {
     max-width: 100%;
+    height: var(--bio-content-height);
+  }
+
+  .bio-copy p {
+    margin: 0;
   }
 
   .portrait {
-    width: 72%;
-    max-height: 420px;
+    width: auto;
+    height: var(--bio-content-height);
+    max-height: none;
     justify-self: center;
   }
 
