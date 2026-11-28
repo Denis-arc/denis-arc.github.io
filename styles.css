@@ -5,8 +5,6 @@
   --blue: #6d8fce;
   --yellow: #b4b443;
   --placeholder: #dedede;
-  --grid-small: 21px;
-  --grid-large: 105px;
 }
 
 * {
@@ -36,13 +34,10 @@ a {
   min-height: 100vh;
   overflow: hidden;
   background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, rgba(40, 40, 40, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(40, 40, 40, 0.075) 1px, transparent 1px),
-    linear-gradient(to right, rgba(40, 40, 40, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(40, 40, 40, 0.09) 1px, transparent 1px);
-  background-size: var(--grid-small) var(--grid-small), var(--grid-small) var(--grid-small), var(--grid-large) var(--grid-large), var(--grid-large) var(--grid-large);
-  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-image: url("images/background%201.png");
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
 }
 
 .hero {
@@ -225,6 +220,29 @@ a {
 .work-placeholder {
   min-width: 0;
   background: var(--placeholder);
+}
+
+.video-embed {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.video-embed--horizontal {
+  aspect-ratio: 16 / 9;
+}
+
+.video-embed--vertical {
+  aspect-ratio: 9 / 16;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .floating-object {
