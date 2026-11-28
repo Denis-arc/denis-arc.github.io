@@ -32,9 +32,9 @@ a {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
   background-color: var(--paper);
-  background-image: url("images/background%201.png");
+  background-image: url("images/grid-background.png");
   background-repeat: repeat-y;
   background-position: center top;
   background-size: 100% auto;
@@ -95,6 +95,7 @@ a {
   width: 25%;
   aspect-ratio: 6;
   margin-top: 4px;
+  margin-right: 3%;
 }
 
 .brand-subtitle img {
@@ -120,13 +121,18 @@ a {
 }
 
 .main-nav {
-  position: absolute;
-  right: 8%;
-  bottom: 14%;
-  left: 8%;
+  position: sticky;
+  z-index: 100;
+  top: 0;
   display: flex;
   justify-content: space-between;
   gap: 16px;
+  margin: -76px 0 40px;
+  padding: 8px 8%;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .main-nav a,
@@ -149,12 +155,12 @@ a {
 
 .section {
   position: relative;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 72px;
 }
 
 .section-title {
   margin: 0 0 clamp(38px, 5vw, 72px);
-  font-size: clamp(16px, 1.35vw, 21px);
+  font-size: clamp(18px, 1.6vw, 24px);
   font-weight: 400;
   line-height: 1.2;
   text-align: center;
@@ -165,25 +171,21 @@ a {
   padding: 0;
 }
 
-.bio .section-title {
-  position: absolute;
-  top: 22%;
-  left: 0;
-  width: 100%;
-  margin: 0;
-}
-
 .bio-copy {
   position: absolute;
   z-index: 1;
-  top: 30%;
+  top: 28%;
   left: 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   width: 44%;
   max-width: 540px;
+  height: clamp(320px, 36vw, 450px);
 }
 
 .bio-copy p {
-  margin: 0 0 1.35em;
+  margin: 0;
 }
 
 .portrait {
@@ -192,8 +194,9 @@ a {
   right: 10%;
   z-index: 1;
   display: block;
-  width: min(24%, 350px);
-  height: auto;
+  width: auto;
+  max-width: 35%;
+  height: clamp(320px, 36vw, 450px);
   object-fit: cover;
   object-position: center;
 }
@@ -260,7 +263,7 @@ a {
 }
 
 .music-video-section {
-  padding-top: clamp(96px, 13vw, 180px);
+  padding-top: clamp(230px, 25vw, 340px);
 }
 
 .wide-work {
@@ -318,6 +321,7 @@ a {
   display: grid;
   gap: 18px;
   justify-items: start;
+  font-size: clamp(18px, 1.8vw, 24px);
 }
 
 .social-links a:last-child {
@@ -327,6 +331,7 @@ a {
 
 .contact-form {
   display: grid;
+  width: 100%;
   gap: 12px;
 }
 
@@ -398,13 +403,21 @@ a {
   }
 
   .main-nav {
-    right: 6%;
-    bottom: 8%;
-    left: 6%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px 8px;
+    margin-top: -80px;
+    margin-bottom: 8px;
+    padding: 10px 6%;
     text-align: center;
+  }
+
+  .music-video-section {
+    padding-top: clamp(72px, 10vw, 145px);
+  }
+
+  .section {
+    scroll-margin-top: 100px;
   }
 
   .bio {
@@ -416,16 +429,18 @@ a {
     padding: 120px 7% 90px;
   }
 
-  .bio .section-title {
-    top: 42px;
-  }
-
   .bio-copy {
     position: relative;
+    display: block;
     top: auto;
     left: auto;
     width: auto;
+    height: auto;
     padding: 0;
+  }
+
+  .bio-copy p {
+    margin: 0 0 1.35em;
   }
 
   .bio-copy p br {
@@ -437,6 +452,8 @@ a {
     top: auto;
     right: auto;
     width: 100%;
+    max-width: 100%;
+    height: auto;
     max-height: 340px;
   }
 
@@ -477,12 +494,18 @@ a {
 }
 
 @media (max-width: 480px) {
+  .section {
+    scroll-margin-top: 130px;
+  }
+
   .hero {
     min-height: 330px;
   }
 
   .main-nav {
     grid-template-columns: repeat(3, 1fr);
+    margin-top: -105px;
+    margin-bottom: 1px;
     font-size: 11px;
   }
 
