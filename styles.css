@@ -127,7 +127,7 @@ a {
   justify-content: space-between;
   gap: 16px;
   margin: -76px 0 40px;
-  padding: 8px 8%;
+  padding: 8px 9% 8px 8%;
   border-bottom: 1px solid transparent;
   background: transparent;
   box-shadow: none;
@@ -419,8 +419,13 @@ a {
     gap: 12px 8px;
     margin-top: -80px;
     margin-bottom: 8px;
-    padding: 10px 6%;
+    padding: 10px 9% 10px 6%;
     text-align: center;
+  }
+
+  .main-nav a:last-child {
+    grid-column: 4;
+    justify-self: end;
   }
 
   .music-video-section {
@@ -526,6 +531,10 @@ a {
     margin-top: -105px;
     margin-bottom: 1px;
     font-size: 11px;
+  }
+
+  .main-nav a:last-child {
+    grid-column: 3;
   }
 
   .bio {
