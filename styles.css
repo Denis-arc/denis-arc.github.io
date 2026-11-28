@@ -126,7 +126,7 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin: calc(-76px - 4vw) 0 clamp(120px, 12.5vw, 180px);
+  margin: calc(-76px - 4vw) 0 clamp(24px, 2.5vw, 36px);
   padding: 8px calc(9% + 2px) 8px 8%;
   border-bottom: 1px solid transparent;
   background: transparent;
@@ -447,13 +447,13 @@ a {
 
   .bio {
     --bio-content-height: 360px;
-    --bio-content-top: 120px;
+    --bio-content-top: 90px;
     display: grid;
     grid-template-columns: 1fr 0.85fr;
     align-items: center;
     gap: 20px;
     min-height: auto;
-    padding: 120px 9% clamp(40px, 5vw, 64px);
+    padding: 90px 9% clamp(40px, 5vw, 64px);
   }
 
   .bio-copy {
@@ -546,9 +546,9 @@ a {
 
   .bio {
     --bio-content-height: clamp(310px, 82vw, 430px);
-    --bio-content-top: 100px;
+    --bio-content-top: 75px;
     grid-template-columns: 1fr;
-    padding-top: 100px;
+    padding-top: 75px;
   }
 
   .bio-copy {
