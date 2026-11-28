@@ -36,12 +36,10 @@
       ]
     },
     "animation": {
-      "visible": true,
-      "videos": []
+      "visible": true
     },
     "podcast": {
-      "visible": true,
-      "videos": []
+      "visible": false
     }
   }
 }
