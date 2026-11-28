@@ -68,76 +68,23 @@
 
       <section class="section gallery-section" id="shorts" aria-labelledby="shorts-title">
         <h2 class="section-title" id="shorts-title">shorts</h2>
-        <div class="tile-grid tile-grid-three portrait-tiles" aria-label="Short film projects">
-          <div class="video-embed video-embed--vertical">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/RyhNA_OqKrU?list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp"
-              title="Kasia Skoczylas — short video"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-embed video-embed--vertical">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/6fStFyvgg08?list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2"
-              title="Kasia Skoczylas — short video 2"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-embed video-embed--vertical">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/aeL0103xt-c?list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3"
-              title="Kasia Skoczylas — short video 3"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
+        <div class="tile-grid tile-grid-three portrait-tiles cms-video-list" data-cms-video-list="shorts" aria-label="Short film projects"></div>
         <img class="floating-object" src="images/gallery-decoration.png" alt="" />
       </section>
 
       <section class="section gallery-section wide-work music-video-section" id="music-videos" aria-labelledby="music-title">
         <h2 class="section-title" id="music-title">music videos</h2>
-        <div class="stacked-placeholders" aria-label="Music video projects">
-          <div class="video-embed video-embed--horizontal">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/cr0-31VyiM4?list=PLAWtm5LwH30GN-Ic14xV4kKHPcFdxe18i"
-              title="Kasia Skoczylas — music video"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
+        <div class="stacked-placeholders cms-video-list" data-cms-video-list="musicVideos" aria-label="Music video projects"></div>
       </section>
 
       <section class="section gallery-section wide-work compact-section" id="corporate" aria-labelledby="corporate-title">
         <h2 class="section-title" id="corporate-title">corporate</h2>
-        <div class="stacked-placeholders" aria-label="Corporate projects">
-          <div class="video-embed video-embed--horizontal">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/Fem-cIuNMwY?list=PLSIQsDBrBKOY"
-              title="Kasia Skoczylas — corporate video"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
+        <div class="stacked-placeholders cms-video-list" data-cms-video-list="corporate" aria-label="Corporate projects"></div>
       </section>
 
       <section class="section gallery-section" id="animation" aria-labelledby="animation-title">
         <h2 class="section-title" id="animation-title">animation</h2>
-        <div class="tile-grid tile-grid-three landscape-tiles" aria-label="Animation projects">
+        <div class="tile-grid tile-grid-three landscape-tiles cms-video-list" data-cms-video-list="animation" aria-label="Animation projects">
           <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
           <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
           <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
@@ -146,7 +93,7 @@
 
       <section class="section gallery-section podcast-section" id="podcast" aria-labelledby="podcast-title">
         <h2 class="section-title" id="podcast-title">podcast</h2>
-        <div class="tile-grid tile-grid-three podcast-tiles" aria-label="Podcast projects">
+        <div class="tile-grid tile-grid-three podcast-tiles cms-video-list" data-cms-video-list="podcast" aria-label="Podcast projects">
           <div class="work-placeholder" role="img" aria-label="Podcast project image to be added"></div>
           <div class="work-placeholder" role="img" aria-label="Podcast project image to be added"></div>
           <div class="work-placeholder" role="img" aria-label="Podcast project image to be added"></div>
@@ -172,6 +119,87 @@
     </main>
     <script>
       const sectionNavigation = document.querySelector(".main-nav");
+      const cmsVideoSections = [
+        { key: "shorts", id: "shorts", layout: "vertical" },
+        { key: "musicVideos", id: "music-videos", layout: "horizontal" },
+        { key: "corporate", id: "corporate", layout: "horizontal" },
+        { key: "animation", id: "animation", layout: "landscape" },
+        { key: "podcast", id: "podcast", layout: "tile" },
+      ];
+
+      function getYouTubeEmbedUrl(rawUrl) {
+        try {
+          const url = new URL(rawUrl);
+          const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
+          let videoId = "";
+
+          if (hostname === "youtu.be") {
+            videoId = url.pathname.split("/").filter(Boolean)[0] || "";
+          } else if (hostname === "youtube.com" || hostname === "m.youtube.com") {
+            videoId = url.searchParams.get("v") || url.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/)?.[1] || "";
+          }
+
+          if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)) return null;
+
+          const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${videoId}`);
+          for (const parameter of ["list", "index"]) {
+            const value = url.searchParams.get(parameter);
+            if (value) embedUrl.searchParams.set(parameter, value);
+          }
+          return embedUrl.toString();
+        } catch {
+          return null;
+        }
+      }
+
+      function createVideoCard(video, layout, index) {
+        const embedUrl = getYouTubeEmbedUrl(video?.url);
+        if (!embedUrl) return null;
+
+        const card = document.createElement("div");
+        card.className = `video-embed video-embed--${layout}`;
+
+        const iframe = document.createElement("iframe");
+        iframe.src = embedUrl;
+        iframe.title = `Kasia Skoczylas — ${video.title || `video ${index + 1}`}`;
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        card.append(iframe);
+        return card;
+      }
+
+      function renderPortfolioSections(portfolio) {
+        for (const definition of cmsVideoSections) {
+          const section = document.getElementById(definition.id);
+          const navigationLink = sectionNavigation?.querySelector(`a[href="#${definition.id}"]`);
+          const videoList = section?.querySelector(`[data-cms-video-list="${definition.key}"]`);
+          const sectionData = portfolio?.sections?.[definition.key] || {};
+          const visible = sectionData.visible !== false;
+
+          if (section) section.hidden = !visible;
+          if (navigationLink) navigationLink.hidden = !visible;
+          if (!videoList) continue;
+
+          const cards = (Array.isArray(sectionData.videos) ? sectionData.videos : [])
+            .map((video, index) => createVideoCard(video, definition.layout, index))
+            .filter(Boolean);
+
+          if (cards.length) {
+            videoList.querySelectorAll(".work-placeholder").forEach((placeholder) => placeholder.remove());
+            cards.forEach((card) => videoList.append(card));
+          }
+        }
+      }
+
+      fetch("data/portfolio.json")
+        .then((response) => {
+          if (!response.ok) throw new Error(`Portfolio settings could not be loaded (${response.status})`);
+          return response.json();
+        })
+        .then(renderPortfolioSections)
+        .catch((error) => console.error(error));
 
       if (sectionNavigation) {
         const updateNavigationBackground = () => {

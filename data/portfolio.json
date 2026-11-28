@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "shorts": {
+      "visible": true,
+      "videos": [
+        {
+          "title": "Short video 1",
+          "url": "https://www.youtube.com/watch?v=RyhNA_OqKrU&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp"
+        },
+        {
+          "title": "Short video 2",
+          "url": "https://www.youtube.com/watch?v=6fStFyvgg08&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2"
+        },
+        {
+          "title": "Short video 3",
+          "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3"
+        }
+      ]
+    },
+    "musicVideos": {
+      "visible": true,
+      "videos": [
+        {
+          "title": "Music video 1",
+          "url": "https://www.youtube.com/watch?v=cr0-31VyiM4&list=PLAWtm5LwH30GN-Ic14xV4kKHPcFdxe18i"
+        }
+      ]
+    },
+    "corporate": {
+      "visible": true,
+      "videos": [
+        {
+          "title": "Corporate video 1",
+          "url": "https://www.youtube.com/watch?v=Fem-cIuNMwY&list=PLSIQsDBrBKOY"
+        }
+      ]
+    },
+    "animation": {
+      "visible": true,
+      "videos": []
+    },
+    "podcast": {
+      "visible": true,
+      "videos": []
+    }
+  }
+}

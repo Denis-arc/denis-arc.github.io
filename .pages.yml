@@ -1,0 +1,138 @@
+content:
+  - name: portfolio
+    label: Portfolio videos and sections
+    type: file
+    path: data/portfolio.json
+    format: json
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: sections
+        label: Existing website sections
+        type: object
+        fields:
+          - name: shorts
+            label: Shorts
+            type: object
+            fields:
+              - name: visible
+                label: Show this section and its navigation link
+                type: boolean
+              - name: videos
+                label: Videos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Video title
+                    type: string
+                    required: true
+                  - name: url
+                    label: YouTube video link
+                    type: string
+                    required: true
+                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
+          - name: musicVideos
+            label: Music Videos
+            type: object
+            fields:
+              - name: visible
+                label: Show this section and its navigation link
+                type: boolean
+              - name: videos
+                label: Videos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Video title
+                    type: string
+                    required: true
+                  - name: url
+                    label: YouTube video link
+                    type: string
+                    required: true
+                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
+          - name: corporate
+            label: Corporate
+            type: object
+            fields:
+              - name: visible
+                label: Show this section and its navigation link
+                type: boolean
+              - name: videos
+                label: Videos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Video title
+                    type: string
+                    required: true
+                  - name: url
+                    label: YouTube video link
+                    type: string
+                    required: true
+                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
+          - name: animation
+            label: Animation
+            type: object
+            fields:
+              - name: visible
+                label: Show this section and its navigation link
+                type: boolean
+              - name: videos
+                label: Videos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Video title
+                    type: string
+                    required: true
+                  - name: url
+                    label: YouTube video link
+                    type: string
+                    required: true
+                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
+          - name: podcast
+            label: Podcast
+            type: object
+            fields:
+              - name: visible
+                label: Show this section and its navigation link
+                type: boolean
+              - name: videos
+                label: Videos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Video title
+                    type: string
+                    required: true
+                  - name: url
+                    label: YouTube video link
+                    type: string
+                    required: true
+
+settings:
+  content:
+    merge: true
