@@ -46,7 +46,7 @@ a {
 
 .hero {
   position: relative;
-  min-height: clamp(390px, 36vw, 590px);
+  min-height: clamp(420px, 40vw, 650px);
   padding: 0 8% 36px;
 }
 
@@ -126,7 +126,7 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin: -76px 0 20px;
+  margin: -76px 0 clamp(184px, 19.4vw, 280px);
   padding: 8px calc(9% + 2px) 8px 8%;
   border-bottom: 1px solid transparent;
   background: transparent;
@@ -177,14 +177,14 @@ a {
 }
 
 .bio {
-  --bio-content-height: clamp(340px, 37vw, 470px);
+  --bio-content-height: clamp(320px, 34vw, 450px);
   --bio-content-top: clamp(64px, 8vw, 116px);
   display: grid;
   grid-template-columns: 55% 36%;
   justify-content: space-between;
   align-items: stretch;
-  min-height: clamp(570px, 68vw, 900px);
-  padding: var(--bio-content-top) 9% 0 10%;
+  min-height: auto;
+  padding: var(--bio-content-top) 9% clamp(40px, 5vw, 64px) 10%;
 }
 
 .bio-copy {
@@ -212,6 +212,7 @@ a {
   width: auto;
   max-width: 100%;
   height: var(--bio-content-height);
+  margin-right: -8px;
   object-fit: cover;
   object-position: center;
 }
@@ -219,7 +220,7 @@ a {
 .bio-object {
   position: absolute;
   z-index: 2;
-  top: 9%;
+  top: calc(var(--bio-content-top) - 90px - min(5.85vw, 68px));
   right: 23%;
   width: min(24%, 280px);
   transform: rotate(-11deg);
@@ -446,12 +447,13 @@ a {
 
   .bio {
     --bio-content-height: 360px;
+    --bio-content-top: 120px;
     display: grid;
     grid-template-columns: 1fr 0.85fr;
     align-items: center;
     gap: 20px;
     min-height: auto;
-    padding: 120px 9% 90px;
+    padding: 120px 9% clamp(40px, 5vw, 64px);
   }
 
   .bio-copy {
@@ -483,7 +485,7 @@ a {
   }
 
   .bio-object {
-    top: 17%;
+    top: calc(var(--bio-content-top) - 90px - 5.6vw);
     right: 23%;
     width: 23%;
   }
@@ -544,6 +546,7 @@ a {
 
   .bio {
     --bio-content-height: clamp(310px, 82vw, 430px);
+    --bio-content-top: 100px;
     grid-template-columns: 1fr;
     padding-top: 100px;
   }
@@ -565,9 +568,8 @@ a {
   }
 
   .bio-object {
-    top: auto;
+    top: calc(var(--bio-content-top) + var(--bio-content-height) + 20px - 90px - 6.1vw);
     right: 8%;
-    bottom: 31%;
     width: 25%;
   }
 
