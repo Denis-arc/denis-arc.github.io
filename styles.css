@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   --paper: #fff;
-  --ink: #171717;
+  --ink: #000;
   --blue: #6d8fce;
   --yellow: #b4b443;
   --placeholder: #dedede;
@@ -18,7 +18,7 @@ html {
 body {
   margin: 0;
   background: var(--paper);
-  color: var(--ink);
+  color: #000;
   font-family: "Pixelify Sans", sans-serif;
   font-size: clamp(15px, 1.35vw, 21px);
   line-height: 1.32;
@@ -38,6 +38,11 @@ a {
   background-repeat: repeat-y;
   background-position: center top;
   background-size: 100% auto;
+  color: #000;
+}
+
+.portfolio-sheet :is(h1, h2, p, a, span, label, input, textarea, button) {
+  color: #000;
 }
 
 .hero {
@@ -135,7 +140,7 @@ a {
 
 .main-nav a:hover,
 .social-links a:hover {
-  color: var(--blue);
+  color: #000;
 }
 
 .main-nav a:hover {
@@ -254,6 +259,10 @@ a {
   pointer-events: none;
 }
 
+.music-video-section {
+  padding-top: clamp(96px, 13vw, 180px);
+}
+
 .wide-work {
   padding-right: 9%;
   padding-left: 9%;
@@ -341,6 +350,12 @@ a {
   resize: vertical;
 }
 
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #000;
+  opacity: 1;
+}
+
 .contact-form button {
   justify-self: start;
   border: 1px solid var(--ink);
@@ -352,8 +367,8 @@ a {
 }
 
 .contact-form button:hover {
-  color: white;
-  background: var(--ink);
+  color: #000;
+  background: #e5e5e5;
 }
 
 @media (max-width: 760px) {
