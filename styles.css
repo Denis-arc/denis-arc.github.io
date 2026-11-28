@@ -46,7 +46,7 @@ a {
 
 .hero {
   position: relative;
-  min-height: clamp(420px, 40vw, 650px);
+  min-height: clamp(390px, 36vw, 590px);
   padding: 0 8% 36px;
 }
 
@@ -94,7 +94,7 @@ a {
   width: 25%;
   aspect-ratio: 6;
   margin-top: 4px;
-  margin-right: 3%;
+  margin-right: 0;
 }
 
 .brand-subtitle img {
@@ -126,7 +126,7 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin: -76px 0 40px;
+  margin: -76px 0 20px;
   padding: 8px 9% 8px 8%;
   border-bottom: 1px solid transparent;
   background: transparent;
@@ -138,7 +138,7 @@ a {
 
 .main-nav.is-stuck {
   border-bottom-color: rgba(0, 0, 0, 0.12);
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -151,6 +151,10 @@ a {
 
 .main-nav a {
   transition: color 160ms ease, transform 160ms ease;
+}
+
+.main-nav a:last-child {
+  margin-right: -0.25em;
 }
 
 .main-nav a:hover,
@@ -169,7 +173,7 @@ a {
 
 .section-title {
   width: 82vw;
-  margin: 0 0 clamp(38px, 5vw, 72px);
+  margin: 0 0 clamp(26px, 3.5vw, 46px);
   font-size: clamp(22px, 1.9vw, 27px);
   font-weight: 400;
   line-height: 1.2;
@@ -178,14 +182,14 @@ a {
 
 .bio {
   --bio-content-height: clamp(320px, 36vw, 450px);
-  min-height: clamp(650px, 82vw, 1100px);
+  min-height: clamp(570px, 68vw, 900px);
   padding: 0;
 }
 
 .bio-copy {
   position: absolute;
   z-index: 1;
-  top: 28%;
+  top: clamp(64px, 8vw, 116px);
   left: 10%;
   display: flex;
   flex-direction: column;
@@ -223,7 +227,7 @@ a {
 }
 
 .gallery-section {
-  padding: clamp(72px, 10vw, 145px) 9% clamp(70px, 9vw, 130px);
+  padding: clamp(40px, 5vw, 64px) 9%;
 }
 
 .tile-grid {
@@ -274,7 +278,7 @@ a {
 }
 
 .music-video-section {
-  padding-top: clamp(330px, 35vw, 440px);
+  padding-top: clamp(280px, 30vw, 360px);
 }
 
 .wide-work {
@@ -292,7 +296,7 @@ a {
 }
 
 .compact-section {
-  padding-top: clamp(55px, 7vw, 100px);
+  padding-top: clamp(40px, 5vw, 64px);
 }
 
 .compact-section .work-placeholder {
@@ -304,8 +308,8 @@ a {
 }
 
 .podcast-section {
-  padding-top: clamp(70px, 8vw, 115px);
-  padding-bottom: clamp(80px, 10vw, 145px);
+  padding-top: clamp(40px, 5vw, 64px);
+  padding-bottom: clamp(48px, 6vw, 76px);
 }
 
 .podcast-tiles .work-placeholder {
@@ -313,12 +317,12 @@ a {
 }
 
 .contact {
-  padding: clamp(35px, 5.5vw, 82px) 9% clamp(55px, 7vw, 105px);
+  padding: clamp(40px, 5vw, 64px) 9% clamp(48px, 6vw, 76px);
   background: rgba(226, 226, 226, 0.78);
 }
 
 .contact .section-title {
-  margin-bottom: clamp(42px, 5.5vw, 80px);
+  margin-bottom: clamp(30px, 4vw, 52px);
 }
 
 .contact-content {
