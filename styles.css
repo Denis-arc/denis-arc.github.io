@@ -261,6 +261,14 @@ a {
   aspect-ratio: 9 / 16;
 }
 
+.video-embed--landscape {
+  aspect-ratio: 1.15;
+}
+
+.video-embed--tile {
+  aspect-ratio: 0.9;
+}
+
 .video-embed iframe {
   position: absolute;
   inset: 0;
