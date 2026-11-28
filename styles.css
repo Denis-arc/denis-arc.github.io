@@ -221,8 +221,8 @@ a {
   position: absolute;
   z-index: 2;
   top: calc(var(--bio-content-top) - 90px - min(5.85vw, 68px));
-  right: 23%;
-  width: min(24%, 280px);
+  right: 21.4%;
+  width: min(22%, 260px);
   transform: rotate(-11deg);
   pointer-events: none;
 }
