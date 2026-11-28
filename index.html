@@ -148,5 +148,21 @@
         </div>
       </footer>
     </main>
+    <script>
+      const sectionNavigation = document.querySelector(".main-nav");
+
+      if (sectionNavigation) {
+        const updateNavigationBackground = () => {
+          sectionNavigation.classList.toggle(
+            "is-stuck",
+            window.scrollY >= sectionNavigation.offsetTop
+          );
+        };
+
+        window.addEventListener("scroll", updateNavigationBackground, { passive: true });
+        window.addEventListener("resize", updateNavigationBackground);
+        updateNavigationBackground();
+      }
+    </script>
   </body>
 </html>
