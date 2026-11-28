@@ -62,7 +62,7 @@ a {
 .brand {
   position: absolute;
   z-index: 3;
-  top: clamp(90px, 13vw, 150px);
+  top: calc(clamp(90px, 13vw, 150px) + 4vw);
   right: 3.8%;
   width: 68%;
   text-align: right;
@@ -126,7 +126,7 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin: -76px 0 clamp(184px, 19.4vw, 280px);
+  margin: calc(-76px - 4vw) 0 clamp(120px, 12.5vw, 180px);
   padding: 8px calc(9% + 2px) 8px 8%;
   border-bottom: 1px solid transparent;
   background: transparent;
@@ -212,7 +212,7 @@ a {
   width: auto;
   max-width: 100%;
   height: var(--bio-content-height);
-  margin-right: -8px;
+  margin-right: 0;
   object-fit: cover;
   object-position: center;
 }

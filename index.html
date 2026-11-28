@@ -177,7 +177,7 @@
         const updateNavigationBackground = () => {
           sectionNavigation.classList.toggle(
             "is-stuck",
-            window.scrollY >= sectionNavigation.offsetTop
+            sectionNavigation.getBoundingClientRect().top <= 0
           );
         };
 
