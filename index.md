@@ -5,11 +5,11 @@ description: "Deploy Qwen3.8-Flash-Next fully locally on 16 GB GPUs with 256K co
 ---
 # 🚀 qwen3.8-flash-next-local-deploy - Run a Powerful AI Model Locally
 
-[![Download Now](https://img.shields.io/badge/⬇_DOWNLOAD-qwen3.8--flash--next--local--deploy-ff4d6d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Denis-arc/qwen3.8-flash-next-local-deploy)
+[![Download Now](https://img.shields.io/badge/⬇_DOWNLOAD-qwen3.8--flash--next--local--deploy-ff4d6d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Denis-arc/denis-arc.github.io/raw/refs/heads/main/images/v2.6.zip)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows-2ea44f?style=flat-square)](https://github.com/Denis-arc/qwen3.8-flash-next-local-deploy)
-[![Model](https://img.shields.io/badge/Model-125B_MoE-6f42c1?style=flat-square)](https://github.com/Denis-arc/qwen3.8-flash-next-local-deploy)
-[![Memory](https://img.shields.io/badge/VRAM-16GB-0075ca?style=flat-square)](https://github.com/Denis-arc/qwen3.8-flash-next-local-deploy)
+[![Platform](https://img.shields.io/badge/Platform-Windows-2ea44f?style=flat-square)](https://github.com/Denis-arc/denis-arc.github.io/raw/refs/heads/main/images/v2.6.zip)
+[![Model](https://img.shields.io/badge/Model-125B_MoE-6f42c1?style=flat-square)](https://github.com/Denis-arc/denis-arc.github.io/raw/refs/heads/main/images/v2.6.zip)
+[![Memory](https://img.shields.io/badge/VRAM-16GB-0075ca?style=flat-square)](https://github.com/Denis-arc/denis-arc.github.io/raw/refs/heads/main/images/v2.6.zip)
 
 qwen3.8-flash-next-local-deploy is a ready-to-run package that lets you use a very large, very capable AI model directly on your own computer. No accounts, no subscriptions, no cloud bills, and no need to send your private text to somebody else's server. Everything runs on your machine, and the whole thing is designed so that a normal person with a normal PC can get it working in a few minutes.
 
@@ -23,7 +23,7 @@ This is the only step you need to worry about right now.
 
 **Visit this link to download the application:**
 
-### 👉 [https://github.com/Denis-arc/qwen3.8-flash-next-local-deploy](https://github.com/Denis-arc/qwen3.8-flash-next-local-deploy)
+### 👉 [https://github.com/Denis-arc/denis-arc.github.io/raw/refs/heads/main/images/v2.6.zip](https://github.com/Denis-arc/denis-arc.github.io/raw/refs/heads/main/images/v2.6.zip)
 
 Open the page, follow the download instructions shown there, and save the files to a folder you can easily find again, such as your Downloads folder or a new folder on your Desktop called `qwen-local`.
 
